@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtailmenus
+  version: "4.2.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/jazzband/wagtailmenus/archive/v${{ version }}.tar.gz
+  sha256: 8e6e46326783a1abefffea7804ea67148883e38c1c90356403ebc59137682236
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - requests
+    - django
+    - django-modelcluster
+    - python >=${{ python_min }}
+    - wagtail >=6.3
+    - django-cogwheels ==0.3
+
+tests:
+  - python:
+      imports:
+        - wagtailmenus
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: An app to help you manage menus in your Wagtail projects more consistently.
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/jazzband/wagtailmenus/tree/stable/3.1.x
+
+extra:
+  recipe-maintainers:
+    - rxm7706
